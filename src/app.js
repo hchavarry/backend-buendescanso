@@ -23,7 +23,8 @@ pool.query('SELECT $1::text as message', ['Se conecto bien'])
 app.use(
   cors({
     origin: [
-      "http://localhost:4200",
+      "http://localhost:5500",
+      "http://127.0.0.1:5500",
       "http://127.0.0.1:4200",
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
