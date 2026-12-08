@@ -1,4 +1,7 @@
 # Ejecutar: docker compose up -d (para apagar: docker compose down)
+#
+# para usar Neon configurar DATABASE_URL
+# en .env apuntando a tu base de Neon y cargar db/01_schema.sql + db/02_datos_de_prueba.sql.
 
 services:
   db:
