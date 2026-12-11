@@ -2,6 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import pool from "./database.js";
+import hotelRoutes from "./routes/hotelRoutes.js";
 
 dotenv.config();
 
@@ -25,6 +26,7 @@ app.use(
     origin: [
       "http://localhost:5500",
       "http://127.0.0.1:5500",
+      "http://localhost:4200",
       "http://127.0.0.1:4200",
     ],
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
@@ -32,5 +34,8 @@ app.use(
     credentials: true,
   })
 );
+
+// conecto el endpoint base de hoteles
+app.use("/api/hoteles", hotelRoutes);
 
 export default app;
