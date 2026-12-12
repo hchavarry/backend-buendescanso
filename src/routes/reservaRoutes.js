@@ -1,8 +1,12 @@
 import { Router } from "express";
-import { crearReserva } from "../controllers/reservaController.js";
+import {
+    crearReserva,
+    obtenerReservas
+} from "../controllers/reservaController.js";
 
 const router = Router();
 
+router.get("/", obtenerReservas);
 router.post("/", crearReserva);
 
 export default router;
