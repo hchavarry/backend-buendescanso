@@ -1,85 +1,29 @@
-# Stack completo de El Buen Descanso.
+# Ejecutar: docker compose up -d (para apagar: docker compose down)
 #
-# Levanta la base, el backend y el frontend con un solo comando:
-#   docker compose up --build
-#
-# El compose está en el repo del backend y espera que el repo del frontend
-# esté clonado al lado, con esta estructura:
-#
-#   Proyecto/
-#     backend-buendescanso/
-#     frontend-buendescanso/
-#
-# Páginas:
-#   frontend -> http://localhost:5500
-#   backend  -> http://localhost:3000
-#   base     -> localhost:5432 (o DB_HOST_PORT)
+# para usar Neon configurar DATABASE_URL
+# en .env apuntando a tu base de Neon y cargar db/01_schema.sql + db/02_datos_de_prueba.sql.
 
 services:
   db:
     image: postgres:18
+    container_name: buendescanso-db
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${DB_USER:-buendescanso}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-buendescanso}
       POSTGRES_DB: ${DB_NAME:-buendescanso}
     ports:
-      - "${DB_HOST_PORT:-5432}:5432"
+      - "${DB_PORT:-5432}:5432"
     volumes:
       - db_data:/var/lib/postgresql
       - ./db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ./db/02_datos_de_prueba.sql:/docker-entrypoint-initdb.d/02_datos_de_prueba.sql:ro
+      - ./db:/db:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 12
-
-  backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    environment:
-      # Forzamos la base local del compose. Así no usa la DATABASE_URL de Neon
-      # que pueda estar en el .env de la máquina.
-      DATABASE_URL: ""
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_NAME: ${DB_NAME:-buendescanso}
-      DB_USER: ${DB_USER:-buendescanso}
-      DB_PASSWORD: ${DB_PASSWORD:-buendescanso}
-      DB_SSL: "false"
-      PORT: 3000
-      JWT_SECRET: ${JWT_SECRET:-buendescanso-dev-secret}
-    ports:
-      - "3000:3000"
-    depends_on:
-      db:
-        condition: service_healthy
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://localhost:3000/api/hoteles').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))",
-        ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 15s
-
-  frontend:
-    build:
-      context: ../frontend-buendescanso
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    ports:
-      - "5500:80"
-    depends_on:
-      backend:
-        condition: service_healthy
 
 volumes:
   db_data:
