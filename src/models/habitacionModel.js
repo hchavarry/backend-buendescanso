@@ -8,8 +8,11 @@ export const buscarDisponibles = async ({ destino, fecha_ingreso, fecha_salida, 
     let i = 1;
 
     if (destino) {
+        // unaccent() saca las tildes para que "Junin" también encuentre "Junín".
         condiciones.push(`(
-            h.nombre ILIKE $${i} OR h.ciudad ILIKE $${i} OR h.provincia ILIKE $${i}
+            unaccent(h.nombre) ILIKE unaccent($${i})
+            OR unaccent(h.ciudad) ILIKE unaccent($${i})
+            OR unaccent(h.provincia) ILIKE unaccent($${i})
         )`);
         valores.push(`%${destino}%`);
         i++;

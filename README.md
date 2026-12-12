@@ -4,10 +4,12 @@ API REST del proyecto **El Buen Descanso** (Express + PostgreSQL).
 
 Forma parte del TP integrador junto con el frontend:
 <https://github.com/hchavarry/frontend-buendescanso>
+<https://github.com/hchavarry/backend-buendescanso>
 
-Esta versión del README corresponde a la rama `implementacion-disponibilidad`, que agrega la búsqueda de habitaciones disponibles por destino, fechas y cantidad de camas. También deja preparado un `docker compose` para levantar todo el proyecto (base + backend + frontend) con un solo comando.
 
-## Levantar todo con Docker (recomendado)
+## Levantar todo con Docker 
+
+Esta es la forma principal de ejecutar el proyecto. El `docker compose` crea su propia base, carga el esquema y los datos de prueba, y levanta backend y frontend. 
 
 Requisitos: Docker y Docker Compose.
 
@@ -56,7 +58,9 @@ docker compose down -v
 Notas:
 
 - Los scripts `db/01_schema.sql` y `db/02_datos_de_prueba.sql` se ejecutan automáticamente la primera vez que se crea el volumen. Si se quiere volver a cargar todo desde cero, usar `docker compose down -v` y volver a levantar.
+- El esquema crea las extensiones `btree_gist` y `unaccent` (esta última sirve para buscar sin tildes). Si venías de un volumen creado antes de este cambio, la extensión puede faltar: ejecutá `CREATE EXTENSION IF NOT EXISTS unaccent;` en la base local o recreá el volumen con `docker compose down -v`.
 - El compose fuerza el uso de la base interna (`DATABASE_URL` vacía). Aunque el `.env` de la máquina apunte a Neon, el stack de Docker usa el servicio `db`.
+- La base de Docker es la fuente de verdad para probar el proyecto. Neon es un **extra opcional** para desarrollo: el compose no lo usa y puede no estar sincronizado con los cambios del repo. Si se usa Neon, hay que cargarle el esquema y los datos a mano después de cada cambio.
 - Si el puerto `5432` ya está ocupado, se puede publicar la base en otro puerto:
 
   ```bash
@@ -79,6 +83,8 @@ Notas:
 
 ## Desarrollo sin Docker (alternativa)
 
+Esto es opcional. La forma oficial de ejecutar el proyecto sigue siendo `docker compose up --build`.
+
 También se puede seguir trabajando como antes, con Node y un servidor estático en la máquina.
 
 ### 1. Base de datos
@@ -89,7 +95,7 @@ Con Docker, solo la base:
 docker compose up -d db
 ```
 
-O usar una base de [Neon](https://neon.tech) y configurar `DATABASE_URL` en el `.env`.
+Opcionalmente, se puede usar una base de [Neon](https://neon.tech) y configurar `DATABASE_URL` en el `.env`. Recordá que la forma oficial de ejecutar el proyecto es el compose completo.
 
 ### 2. Backend
 
@@ -169,7 +175,9 @@ Para conectarse con `psql`:
 docker compose exec db psql -U buendescanso -d buendescanso
 ```
 
-### Opción B: Neon
+### Opción B: Neon (opcional)
+
+Neon es un extra para desarrollo, no es necesario para ejecutar el proyecto. El stack de Docker no lo usa.
 
 1. Crear un proyecto/base en [Neon](https://neon.tech) y copiar la connection string.
 2. Pegarla en `.env` como `DATABASE_URL` (solo para desarrollo local, no para el stack de Docker).
@@ -186,6 +194,8 @@ psql "$DATABASE_URL" -f db/02_datos_de_prueba.sql
 
 Si no hay `psql` instalado, se pueden pegar los dos archivos en el **SQL Editor** de Neon, primero el esquema y después los datos.
 
+> Si se quiere mantener Neon actualizado, hay que volver a ejecutar esos dos archivos cuando cambien el esquema o los datos de prueba del repo. No es obligatorio: el `docker compose` siempre funciona con su propia base.
+
 ## Endpoints
 
 | Método | Ruta | Descripción |
@@ -200,14 +210,14 @@ Si no hay `psql` instalado, se pueden pegar los dos archivos en el **SQL Editor*
 ### Búsqueda de habitaciones disponibles
 
 ```http
-GET /api/habitaciones/disponibles?destino=Bariloche&fecha_ingreso=2026-12-15&fecha_salida=2026-12-17&camas=2
+GET /api/habitaciones/disponibles?destino=Junin&fecha_ingreso=2026-12-15&fecha_salida=2026-12-17&camas=2
 ```
 
 Parámetros:
 
 | Parámetro | Obligatorio | Descripción |
 | --- | --- | --- |
-| `destino` | No | Texto que se compara con nombre del hotel, ciudad o provincia (coincidencia parcial, sin distinguir mayúsculas). |
+| `destino` | No | Texto que se compara con nombre del hotel, ciudad o provincia (coincidencia parcial, sin distinguir mayúsculas ni tildes). |
 | `fecha_ingreso` | No | Fecha en formato `YYYY-MM-DD`. Debe enviarse junto con `fecha_salida`. |
 | `fecha_salida` | No | Fecha en formato `YYYY-MM-DD`. Debe ser posterior a `fecha_ingreso`. |
 | `camas` | No | Cantidad mínima de camas de la habitación. |
@@ -220,14 +230,14 @@ Funcionamiento:
 - Las reservas con estado `cancelada` no bloquean la habitación.
 - Dos rangos que se tocan no se consideran superpuestos: si una reserva termina el 14, otra puede empezar el 14.
 
-Ejemplos con los datos de prueba:
+Ejemplos con los datos de prueba del compose:
 
 ```bash
-# Bariloche del 10 al 14: la habitación 101 está reservada, así que solo aparece la 102.
-curl "http://localhost:3000/api/habitaciones/disponibles?destino=Bariloche&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14"
+# Junín del 10 al 14: la habitación 101 está reservada, así que solo aparece la 102.
+curl "http://localhost:3000/api/habitaciones/disponibles?destino=Junin&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14"
 
-# Bariloche del 15 al 17: aparecen las dos habitaciones.
-curl "http://localhost:3000/api/habitaciones/disponibles?destino=Bariloche&fecha_ingreso=2026-12-15&fecha_salida=2026-12-17"
+# Junín del 15 al 17: aparecen las dos habitaciones.
+curl "http://localhost:3000/api/habitaciones/disponibles?destino=Junin&fecha_ingreso=2026-12-15&fecha_salida=2026-12-17"
 
 # Mendoza: no tiene reservas cargadas en esas fechas.
 curl "http://localhost:3000/api/habitaciones/disponibles?destino=Mendoza&fecha_ingreso=2026-12-10&fecha_salida=2026-12-14&camas=2"
@@ -245,9 +255,9 @@ Cada resultado incluye los datos de la habitación y del hotel:
   "tipo_cama": "Doble",
   "desayuno_incluido": true,
   "precio_noche": "175.50",
-  "hotel": "BuenDescanso Bariloche",
-  "ciudad": "San Carlos de Bariloche",
-  "provincia": "Rio Negro",
+  "hotel": "BuenDescanso Junin",
+  "ciudad": "Junin",
+  "provincia": "Buenos Aires",
   "categoria": 4
 }
 ```

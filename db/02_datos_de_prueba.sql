@@ -1,12 +1,12 @@
 -- Datos mínimos para probar el catálogo y el flujo de reservas.
 
 INSERT INTO hoteles (nombre, descripcion, direccion, ciudad, provincia, categoria, foto_url, fotos, servicios)
-SELECT 'BuenDescanso Bariloche', 'Hotel de montaña con vista al lago y desayuno incluido.',
-       'Av. Civica 240', 'San Carlos de Bariloche', 'Rio Negro', 4,
+SELECT 'BuenDescanso Junin', 'Hotel de montaña con vista al lago y desayuno incluido.',
+       'Av. Civica 240', 'Junin', 'Buenos Aires', 4,
        'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
        'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800, https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800, https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
        'WiFi; Pileta; Desayuno; Estacionamiento'
-WHERE NOT EXISTS (SELECT 1 FROM hoteles WHERE nombre = 'BuenDescanso Bariloche');
+WHERE NOT EXISTS (SELECT 1 FROM hoteles WHERE nombre = 'BuenDescanso Junin');
 
 INSERT INTO hoteles (nombre, descripcion, direccion, ciudad, provincia, categoria, foto_url, fotos, servicios)
 SELECT 'BuenDescanso Tandil', 'Alojamiento boutique en el centro, a pasos de la Sierra.',
@@ -29,7 +29,7 @@ INSERT INTO habitaciones (id_hotel, numero, capacidad, cantidad_camas, tipo_cama
 SELECT h.id_hotel, '101', 2, 1, 'Queen', TRUE, 120.00, 'Habitación luminosa con vista al jardín.',
        'WiFi; TV; Aire acondicionado; Caja de seguridad'
 FROM hoteles h
-WHERE h.nombre = 'BuenDescanso Bariloche'
+WHERE h.nombre = 'BuenDescanso Junin'
   AND NOT EXISTS (SELECT 1 FROM habitaciones ha WHERE ha.id_hotel = h.id_hotel AND ha.numero = '101');
 
 INSERT INTO habitaciones (id_hotel, numero, capacidad, cantidad_camas, tipo_cama,
@@ -37,7 +37,7 @@ INSERT INTO habitaciones (id_hotel, numero, capacidad, cantidad_camas, tipo_cama
 SELECT h.id_hotel, '102', 4, 2, 'Doble', TRUE, 175.50, 'Ideal para familias o dos parejas.',
        'WiFi; TV; Aire acondicionado; Cocina'
 FROM hoteles h
-WHERE h.nombre = 'BuenDescanso Bariloche'
+WHERE h.nombre = 'BuenDescanso Junin'
   AND NOT EXISTS (SELECT 1 FROM habitaciones ha WHERE ha.id_hotel = h.id_hotel AND ha.numero = '102');
 
 INSERT INTO habitaciones (id_hotel, numero, capacidad, cantidad_camas, tipo_cama,
@@ -71,7 +71,7 @@ FROM usuarios u
 CROSS JOIN habitaciones ha
 JOIN hoteles h ON h.id_hotel = ha.id_hotel
 WHERE u.email = 'ana@example.com'
-  AND h.nombre = 'BuenDescanso Bariloche'
+  AND h.nombre = 'BuenDescanso Junin'
   AND ha.numero = '101'
   AND NOT EXISTS (
       SELECT 1 FROM reservas r
