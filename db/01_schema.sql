@@ -4,6 +4,10 @@
 -- igualdad de id_habitacion (número) con solapamiento de rangos de fechas.
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
+-- Permite buscar sin tener en cuenta las tildes.
+-- Ejemplo: "Junin" encuentra "Junín" y "Bogota" encuentra "Bogotá".
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
 CREATE TABLE IF NOT EXISTS hoteles (
     id_hotel SERIAL PRIMARY KEY,
     nombre VARCHAR(120) NOT NULL,
