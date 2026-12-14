@@ -8,11 +8,14 @@ export const buscarDisponibles = async ({ destino, fecha_ingreso, fecha_salida, 
     let i = 1;
 
     if (destino) {
-        // unaccent() saca las tildes para que "Junin" también encuentre "Junín".
+        // Normaliza las vocales acentuadas sin depender de una extensión de PostgreSQL.
         condiciones.push(`(
-            unaccent(h.nombre) ILIKE unaccent($${i})
-            OR unaccent(h.ciudad) ILIKE unaccent($${i})
-            OR unaccent(h.provincia) ILIKE unaccent($${i})
+            translate(lower(h.nombre), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                ILIKE translate(lower($${i}), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+            OR translate(lower(h.ciudad), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                ILIKE translate(lower($${i}), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+            OR translate(lower(h.provincia), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                ILIKE translate(lower($${i}), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
         )`);
         valores.push(`%${destino}%`);
         i++;

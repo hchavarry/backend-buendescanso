@@ -1,5 +1,6 @@
 import pool from "../database.js";
 
+//Funcion que consulta las reservas de un usuario en la base de datos
 export const obtenerReservas = async (req, res) => {
     const usuarioId = Number(req.query.id_usuario);
 
@@ -9,6 +10,7 @@ export const obtenerReservas = async (req, res) => {
         });
     }
 
+    //Consulta las reservas con los datos del usuario
     try {
         const resultado = await pool.query(
             `SELECT
@@ -34,7 +36,7 @@ export const obtenerReservas = async (req, res) => {
     } catch (error) {
         console.error(error);
         return res.status(500).json({
-            error: "Error al obtener las reservas"
+            error: "error al obtener las reservas"
         });
     }
 };
@@ -116,7 +118,7 @@ export const crearReserva = async (req, res) => {
             VALUES (
                 $1, $2, $3, $4, $5,
                 $6::numeric * ($4::date - $3::date),
-                'pendiente'
+                'confirmada'
             )
             RETURNING *`,
             [
