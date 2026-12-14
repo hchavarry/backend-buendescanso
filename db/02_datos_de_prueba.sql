@@ -1,7 +1,7 @@
 -- Datos mínimos para probar el catálogo y el flujo de reservas.
 
 INSERT INTO hoteles (nombre, descripcion, direccion, ciudad, provincia, categoria, foto_url, fotos, servicios)
-SELECT 'BuenDescanso Junin', 'Hotel de montaña con vista al lago y desayuno incluido.',
+SELECT 'BuenDescanso Junin', 'Hotel de montana con vista al lago ubicado en Av. Civica 240, Junin, provincia de Buenos Aires. Concebido para ofrecer un entorno sereno y equilibrado, adecuado tanto para viajes de recreacion como para estadias en familia.',
        'Av. Civica 240', 'Junin', 'Buenos Aires', 4,
        'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800',
        'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800, https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800, https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',
@@ -9,7 +9,7 @@ SELECT 'BuenDescanso Junin', 'Hotel de montaña con vista al lago y desayuno inc
 WHERE NOT EXISTS (SELECT 1 FROM hoteles WHERE nombre = 'BuenDescanso Junin');
 
 INSERT INTO hoteles (nombre, descripcion, direccion, ciudad, provincia, categoria, foto_url, fotos, servicios)
-SELECT 'BuenDescanso Tandil', 'Alojamiento boutique en el centro, a pasos de la Sierra.',
+SELECT 'BuenDescanso Tandil', 'Establecimiento boutique situado en Independencia 845, Tandil, en las proximidades de la Sierra. Orientado a quienes buscan un ambiente reservado y funcional para el descanso y el contacto con el paisaje serrano.',
        'Independencia 845', 'Tandil', 'Buenos Aires', 3,
        'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800',
        'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800, https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800, https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800',
@@ -17,7 +17,7 @@ SELECT 'BuenDescanso Tandil', 'Alojamiento boutique en el centro, a pasos de la 
 WHERE NOT EXISTS (SELECT 1 FROM hoteles WHERE nombre = 'BuenDescanso Tandil');
 
 INSERT INTO hoteles (nombre, descripcion, direccion, ciudad, provincia, categoria, foto_url, fotos, servicios)
-SELECT 'BuenDescanso Mendoza', 'Complejo con pileta y spa cerca de las bodegas.',
+SELECT 'BuenDescanso Mendoza', 'Complejo emplazado en Av. Belgrano 1120, Mendoza, en una zona vinculada a la tradicion vitivinicola de la provincia. Disenado para brindar amplitud y confort en estadias orientadas al descanso y al turismo regional.',
        'Av. Belgrano 1120', 'Mendoza', 'Mendoza', 5,
        'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800',
        'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800, https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800, https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800',
