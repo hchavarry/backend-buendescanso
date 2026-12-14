@@ -1,5 +1,44 @@
 import pool from "../database.js";
 
+export const obtenerReservas = async (req, res) => {
+    const usuarioId = Number(req.query.id_usuario);
+
+    if (!Number.isInteger(usuarioId) || usuarioId <= 0) {
+        return res.status(400).json({
+            error: "El id_usuario no es válido"
+        });
+    }
+
+    try {
+        const resultado = await pool.query(
+            `SELECT
+                id_reserva,
+                id_usuario,
+                id_habitacion,
+                fecha_ingreso,
+                fecha_salida,
+                fecha_reservacion,
+                cantidad_huespedes,
+                precio_total,
+                estado,
+                created_at
+             FROM reservas
+             WHERE id_usuario = $1
+             ORDER BY fecha_ingreso DESC, id_reserva DESC`,
+            [usuarioId]
+        );
+
+        return res.json({
+            reservas: resultado.rows
+        });
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            error: "Error al obtener las reservas"
+        });
+    }
+};
+
 export const crearReserva = async (req, res) => {
     const {
         id_usuario,
