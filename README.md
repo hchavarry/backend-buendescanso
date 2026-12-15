@@ -153,11 +153,16 @@ DB_PASSWORD=buendescanso
 
 PORT=3000
 JWT_SECRET=un-texto-largo-para-firmar-los-tokens
+
+# SMTP para envío de correos
+SMTP_USER=tu-correo@gmail.com
+SMTP_PASS=tu-clave-de-aplicacion
 ```
 
 Importante:
 
 - Si `DATABASE_URL` tiene un valor, el backend usa esa base (Neon) e ignora `DB_HOST`, `DB_PORT`, etc.
+- `SMTP_USER` y `SMTP_PASS` deben ser las credenciales SMTP. Para Gmail, `SMTP_PASS` debe ser una clave de aplicación.
 - Si `DATABASE_URL` está vacía, usa el Postgres local definido por las variables `DB_*`.
 - El archivo `.env` no se sube al repositorio (está en `.gitignore`).
 - El servidor escucha en el puerto **3000**, definido en `src/server.js`.

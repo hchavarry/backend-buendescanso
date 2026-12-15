@@ -52,6 +52,8 @@ services:
       DB_SSL: "false"
       PORT: 3000
       JWT_SECRET: ${JWT_SECRET:-buendescanso-dev-secret}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
     ports:
       - "3000:3000"
     depends_on:
