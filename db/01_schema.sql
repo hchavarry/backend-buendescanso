@@ -56,11 +56,15 @@ CREATE TABLE IF NOT EXISTS reservas (
     fecha_reservacion TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     cantidad_huespedes SMALLINT NOT NULL CHECK (cantidad_huespedes > 0),
     precio_total NUMERIC(12, 2) NOT NULL CHECK (precio_total >= 0),
+    metodo_pago VARCHAR(40),
     estado VARCHAR(20) NOT NULL DEFAULT 'pendiente'
         CHECK (estado IN ('pendiente', 'confirmada', 'cancelada')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_rango_fechas CHECK (fecha_salida > fecha_ingreso)
 );
+
+ALTER TABLE reservas
+ADD COLUMN IF NOT EXISTS metodo_pago VARCHAR(40);
 
 CREATE INDEX IF NOT EXISTS idx_habitaciones_hotel ON habitaciones (id_hotel);
 CREATE INDEX IF NOT EXISTS idx_reservas_habitacion ON reservas (id_habitacion);
