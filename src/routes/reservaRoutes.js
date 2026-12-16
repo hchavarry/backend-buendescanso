@@ -9,8 +9,8 @@ import { verificarToken } from "../middleware/authMiddleware.js";
 
 const router = Router();
 
-router.get("/", obtenerReservas);
-router.post("/", crearReserva);
+router.get("/", verificarToken, obtenerReservas);
+router.post("/", verificarToken, crearReserva);
 router.delete("/:id_reserva", verificarToken, cancelarReserva);
 
 export default router;
