@@ -1,4 +1,8 @@
 import pool from "../database.js";
+import {
+    enviarCorreoReservaCreada,
+    enviarCorreoReservaCancelada
+} from "../services/mailService.js";
 
 const METODOS_PAGO_VALIDOS = new Set(["tarjeta", "transferencia", "alojamiento"]);
 
@@ -58,6 +62,12 @@ export const crearReserva = async (req, res) => {
     const habitacionId = Number(id_habitacion);
     const cantidadHuespedes = Number(cantidad_huespedes);
     const metodoPago = typeof metodo_pago === "string" ? metodo_pago.trim() : "";
+
+    if (usuarioId !== Number(req.id_usuario)) {
+        return res.status(403).json({
+            error: "No puedes crear reservas para otro usuario"
+        });
+    }
 
     //verifica que los datos sean validos
     if (
@@ -140,6 +150,42 @@ export const crearReserva = async (req, res) => {
             ]
         );
 
+        const detalles = await pool.query(
+            `SELECT
+                u.nombre,
+                u.email,
+                h.numero,
+                ho.nombre AS hotel
+             FROM reservas r
+             JOIN usuarios u ON u.id_usuario = r.id_usuario
+             JOIN habitaciones h ON h.id_habitacion = r.id_habitacion
+             JOIN hoteles ho ON ho.id_hotel = h.id_hotel
+             WHERE r.id_reserva = $1`,
+            [resultado.rows[0].id_reserva]
+        );
+
+        if (detalles.rows.length > 0) {
+            const reserva = resultado.rows[0];
+            const datoUsuario = detalles.rows[0];
+
+            try {
+                await enviarCorreoReservaCreada({
+                    nombre: datoUsuario.nombre,
+                    email: datoUsuario.email,
+                    idReserva: reserva.id_reserva,
+                    hotel: datoUsuario.hotel,
+                    habitacion: datoUsuario.numero,
+                    fechaIngreso: reserva.fecha_ingreso,
+                    fechaSalida: reserva.fecha_salida,
+                    cantidadHuespedes: reserva.cantidad_huespedes,
+                    precioTotal: reserva.precio_total,
+                    metodoPago: reserva.metodo_pago
+                });
+            } catch (mailError) {
+                console.error("Reserva creada, pero no se pudo enviar el correo:", mailError);
+            }
+        }
+
         return res.status(201).json({
             mensaje: "Reserva creada correctamente",
             reserva: resultado.rows[0]
@@ -196,6 +242,40 @@ export const cancelarReserva = async (req, res) => {
             return res.status(409).json({
                 error: "Solo se pueden cancelar reservas confirmadas cuya fecha de ingreso aún no llegó"
             });
+        }
+
+        const detalles = await pool.query(
+            `SELECT
+                u.nombre,
+                u.email,
+                h.numero,
+                ho.nombre AS hotel,
+                r.fecha_ingreso,
+                r.fecha_salida
+             FROM reservas r
+             JOIN usuarios u ON u.id_usuario = r.id_usuario
+             JOIN habitaciones h ON h.id_habitacion = r.id_habitacion
+             JOIN hoteles ho ON ho.id_hotel = h.id_hotel
+             WHERE r.id_reserva = $1`,
+            [idReserva]
+        );
+
+        if (detalles.rows.length > 0) {
+            const reserva = detalles.rows[0];
+
+            try {
+                await enviarCorreoReservaCancelada({
+                    nombre: reserva.nombre,
+                    email: reserva.email,
+                    idReserva,
+                    hotel: reserva.hotel,
+                    habitacion: reserva.numero,
+                    fechaIngreso: reserva.fecha_ingreso,
+                    fechaSalida: reserva.fecha_salida
+                });
+            } catch (mailError) {
+                console.error("Reserva cancelada, pero no se pudo enviar el correo:", mailError);
+            }
         }
 
         return res.json({ mensaje: "Reserva cancelada correctamente" });
