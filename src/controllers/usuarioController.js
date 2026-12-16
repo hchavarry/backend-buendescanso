@@ -2,6 +2,15 @@
 import pool from "../database.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import nodemailer from "nodemailer";
+
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+    }
+});
 
 // REGISTRAR USUARIO
 export const registrarUsuario = async (req, res) => {
@@ -52,12 +61,24 @@ export const registrarUsuario = async (req, res) => {
             ]
         );
         console.log("usuario insertado:", resultado.rows[0]);
+
+        await transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: emailNormalizado,
+            subject: "Bienvenido a El Buen Descanso",
+            text: `Hola ${nombre}, tu cuenta fue registrada correctamente.`
+        });
+
         return res.status(201).json({
             mensaje: "usuario registrado correctamente",
         });
 
     } catch (error) {
         console.error("Error al registrar usuario:", error);
+
+        return res.status(500).json({
+            error: "Error al registrar usuario"
+        });
     }
 };
 
