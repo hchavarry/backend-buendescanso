@@ -488,4 +488,66 @@ INSERT INTO habitaciones (id_hotel, numero, capacidad, cantidad_camas, tipo_cama
 SELECT h.id_hotel, '102', 3, 2, 'Single', FALSE, 45000.00, 'Habitacion triple accesible y comoda.', 'WiFi; TV; Aire acondicionado'
 FROM hoteles h WHERE h.nombre = 'Hotel Brisas del Salado'
   AND NOT EXISTS (SELECT 1 FROM habitaciones ha WHERE ha.id_hotel = h.id_hotel AND ha.numero = '102');
+  
+INSERT INTO hoteles (
+  nombre,
+  descripcion,
+  direccion,
+  ciudad,
+  provincia,
+  categoria,
+  foto_url,
+  fotos,
+  servicios
+) VALUES
+  ('Hotel Serrania del Sol', 'Alojamiento tranquilo con vistas a las sierras y desayuno regional incluido.', 'Av. de los Algarrobos 412', 'Cordoba', 'Cordoba', 4, 'Hotel_Serrania_del_Sol_1.jpeg', '{"1":"Hotel_Serrania_del_Sol_1.jpeg","2":"Hotel_Serrania_del_Sol_2.jpeg","3":"Hotel_Serrania_del_Sol_3.jpeg"}', '["desayuno","vistas","wifi"]'),
+  ('Posada El Mirador de Punilla', 'Posada acogedora con patio arbolado y acceso rápido a senderos serranos.', 'Camino del Tala 185', 'Cordoba', 'Cordoba', 3, 'Posada_El_Mirador_de_Punilla_1.jpeg', '{"1":"Posada_El_Mirador_de_Punilla_1.jpeg","2":"Posada_El_Mirador_de_Punilla_2.jpeg","3":"Posada_El_Mirador_de_Punilla_3.jpeg"}', '["wifi","vistas"]'),
+  ('Gran Hotel Valle Encantado', 'Hotel de categoría con piscina climatizada, spa y restaurante de cocina local.', 'Bv. San Martin 930', 'Cordoba', 'Cordoba', 5, 'Gran_Hotel_Valle_Encantado_1.jpeg', '{"1":"Gran_Hotel_Valle_Encantado_1.jpeg","2":"Gran_Hotel_Valle_Encantado_2.jpeg","3":"Gran_Hotel_Valle_Encantado_3.jpeg"}', '["pileta","desayuno","wifi","vistas"]'),
+  ('Hosteria Brisas del Rio', 'Opción sencilla y funcional a pocos pasos de la costanera para descansar.', 'Calle Los Molles 74', 'Cordoba', 'Cordoba', 2, 'Hosteria_Brisas_del_Rio_1.jpeg', '{"1":"Hosteria_Brisas_del_Rio_1.jpeg","2":"Hosteria_Brisas_del_Rio_2.jpeg","3":"Hosteria_Brisas_del_Rio_3.jpeg"}', '[]'),
+  ('Hotel Portal del Bermejo', 'Habitaciones amplias con aire acondicionado y galería fresca para el descanso.', 'Av. Juan Domingo Peron 1120', 'Formosa', 'Formosa', 4, 'Hotel_Portal_del_Bermejo_1.jpeg', '{"1":"Hotel_Portal_del_Bermejo_1.jpeg","2":"Hotel_Portal_del_Bermejo_2.jpeg","3":"Hotel_Portal_del_Bermejo_3.jpeg"}', '["desayuno","wifi"]'),
+  ('Posada Lapacho Blanco', 'Ambiente familiar y atención cercana en una zona residencial tranquila.', 'Calle Belgrano 508', 'Formosa', 'Formosa', 3, 'Posada_Lapacho_Blanco_1.jpeg', '{"1":"Posada_Lapacho_Blanco_1.jpeg","2":"Posada_Lapacho_Blanco_2.jpeg","3":"Posada_Lapacho_Blanco_3.jpeg"}', '["desayuno"]'),
+  ('Hotel Brisa del Paraguay', 'Ideal para escapadas de fin de semana con pileta exterior y estacionamiento.', 'Costanera Sur 260', 'Formosa', 'Formosa', 4, 'Hotel_Brisa_del_Paraguay_1.jpeg', '{"1":"Hotel_Brisa_del_Paraguay_1.jpeg","2":"Hotel_Brisa_del_Paraguay_2.jpeg","3":"Hotel_Brisa_del_Paraguay_3.jpeg"}', '["pileta","wifi","desayuno"]'),
+  ('Apart Hotel Estrella del Norte', 'Unidades equipadas pensadas para estadías cortas o viajes de trabajo.', 'Calle Fontana 789', 'Formosa', 'Formosa', 3, 'Apart_Hotel_Estrella_del_Norte_1.jpeg', '{"1":"Apart_Hotel_Estrella_del_Norte_1.jpeg","2":"Apart_Hotel_Estrella_del_Norte_2.jpeg","3":"Apart_Hotel_Estrella_del_Norte_3.jpeg"}', '["wifi"]'),
+  ('Hotel Jardines del Aconquija', 'Elegancia clásica con amplios jardines y vistas despejadas hacia los cerros.', 'Av. Mate de Luna 1540', 'Tucuman', 'Tucuman', 5, 'Hotel_Jardines_del_Aconquija_1.jpeg', '{"1":"Hotel_Jardines_del_Aconquija_1.jpeg","2":"Hotel_Jardines_del_Aconquija_2.jpeg","3":"Hotel_Jardines_del_Aconquija_3.jpeg"}', '["pileta","desayuno","wifi","vistas"]'),
+  ('Posada del Naranjal', 'Pequeña posada de estilo tradicional con aroma a azahar y desayuno casero.', 'Calle Crisostomo Alvarez 322', 'Tucuman', 'Tucuman', 3, 'Posada_del_Naranjal_1.jpeg', '{"1":"Posada_del_Naranjal_1.jpeg","2":"Posada_del_Naranjal_2.jpeg","3":"Posada_del_Naranjal_3.jpeg"}', '["desayuno","wifi"]'),
+  ('Hotel Senderos de Taficillo', 'Entorno verde y sereno, perfecto para desconectar y recorrer la naturaleza.', 'Ruta de los Cerros 615', 'Tucuman', 'Tucuman', 4, 'Hotel_Senderos_de_Taficillo_1.jpeg', '{"1":"Hotel_Senderos_de_Taficillo_1.jpeg","2":"Hotel_Senderos_de_Taficillo_2.jpeg","3":"Hotel_Senderos_de_Taficillo_3.jpeg"}', '["vistas","desayuno"]'),
+  ('Hostal Sol de la Plaza', 'Ubicación práctica y habitaciones cómodas para recorrer la ciudad a pie.', 'Calle 24 de Septiembre 445', 'Tucuman', 'Tucuman', 2, 'Hostal_Sol_de_la_Plaza_1.jpeg', '{"1":"Hostal_Sol_de_la_Plaza_1.jpeg","2":"Hostal_Sol_de_la_Plaza_2.jpeg","3":"Hostal_Sol_de_la_Plaza_3.jpeg"}', '["wifi"]'),
+  ('Hotel Costa y Medanos', 'Hotel moderno con habitaciones luminosas y excelente conectividad urbana.', 'Av. del Libertador 2105', 'Buenos Aires', 'Buenos Aires', 4, 'Hotel_Costa_y_Medanos_1.jpeg', '{"1":"Hotel_Costa_y_Medanos_1.jpeg","2":"Hotel_Costa_y_Medanos_2.jpeg","3":"Hotel_Costa_y_Medanos_3.jpeg"}', '["wifi","desayuno","pileta"]'),
+  ('Posada Quinta de los Robles', 'Espacio apacible rodeado de árboles, ideal para descansar lejos del ruido.', 'Calle Las Heras 812', 'Buenos Aires', 'Buenos Aires', 3, 'Posada_Quinta_de_los_Robles_1.jpeg', '{"1":"Posada_Quinta_de_los_Robles_1.jpeg","2":"Posada_Quinta_de_los_Robles_2.jpeg","3":"Posada_Quinta_de_los_Robles_3.jpeg"}', '[]'),
+  ('Gran Hotel Faro del Sur', 'Servicios completos, spa y salón de estar con vista al mar y relax total.', 'Rambla Atlantica 1090', 'Buenos Aires', 'Buenos Aires', 5, 'Gran_Hotel_Faro_del_Sur_1.jpeg', '{"1":"Gran_Hotel_Faro_del_Sur_1.jpeg","2":"Gran_Hotel_Faro_del_Sur_2.jpeg","3":"Gran_Hotel_Faro_del_Sur_3.jpeg"}', '["pileta","desayuno","wifi","vistas"]'),
+  ('Hotel Urbano del Parque', 'Propuesta práctica y confortable cerca de áreas verdes y comercios.', 'Av. Colon 670', 'Buenos Aires', 'Buenos Aires', 3, 'Hotel_Urbano_del_Parque_1.jpeg', '{"1":"Hotel_Urbano_del_Parque_1.jpeg","2":"Hotel_Urbano_del_Parque_2.jpeg","3":"Hotel_Urbano_del_Parque_3.jpeg"}', '["wifi","desayuno"]'),
+  ('Hotel Austral del Beagle', 'Diseño cálido en madera y piedra con vistas panorámicas al canal.', 'Av. Maipu 945', 'Tierra Del Fuego', 'Tierra Del Fuego', 5, 'Hotel_Austral_del_Beagle_1.jpeg', '{"1":"Hotel_Austral_del_Beagle_1.jpeg","2":"Hotel_Austral_del_Beagle_2.jpeg","3":"Hotel_Austral_del_Beagle_3.jpeg"}', '["vistas","desayuno","wifi"]'),
+  ('Hosteria Lenga y Nieve', 'Refugio acogedor con calefacción impecable y ambiente de montaña.', 'Calle Gob. Paz 318', 'Tierra Del Fuego', 'Tierra Del Fuego', 3, 'Hosteria_Lenga_y_Nieve_1.jpeg', '{"1":"Hosteria_Lenga_y_Nieve_1.jpeg","2":"Hosteria_Lenga_y_Nieve_2.jpeg","3":"Hosteria_Lenga_y_Nieve_3.jpeg"}', '["desayuno","wifi"]'),
+  ('Hotel Fin del Mundo Lodge', 'Lodge tranquilo rodeado de bosques australes para viajeros aventureros.', 'Camino del Glaciar 120', 'Tierra Del Fuego', 'Tierra Del Fuego', 4, 'Hotel_Fin_del_Mundo_Lodge_1.jpeg', '{"1":"Hotel_Fin_del_Mundo_Lodge_1.jpeg","2":"Hotel_Fin_del_Mundo_Lodge_2.jpeg","3":"Hotel_Fin_del_Mundo_Lodge_3.jpeg"}', '["vistas","wifi"]'),
+  ('Posada Bahía Blanca Austral', 'Alojamiento sobrio y cálido, práctico para excursiones por la zona.', 'Calle San Martin 554', 'Tierra Del Fuego', 'Tierra Del Fuego', 2, 'Posada_Bahía_Blanca_Austral_1.jpeg', '{"1":"Posada_Bahía_Blanca_Austral_1.jpeg","2":"Posada_Bahía_Blanca_Austral_2.jpeg","3":"Posada_Bahía_Blanca_Austral_3.jpeg"}', '[]'),
+  ('Hotel Glaciar y Estepa', 'Confort moderno y espacios amplios para reponer energías en la Patagonia.', 'Av. del Libertador Gral. San Martin 1420', 'Santa Cruz', 'Santa Cruz', 4, 'Hotel_Glaciar_y_Estepa_1.jpeg', '{"1":"Hotel_Glaciar_y_Estepa_1.jpeg","2":"Hotel_Glaciar_y_Estepa_2.jpeg","3":"Hotel_Glaciar_y_Estepa_3.jpeg"}', '["desayuno","wifi","vistas"]'),
+  ('Posada Viento Patagonico', 'Atención amable y desayuno abundante en un entorno sereno y prolijo.', 'Calle Roca 289', 'Santa Cruz', 'Santa Cruz', 3, 'Posada_Viento_Patagonico_1.jpeg', '{"1":"Posada_Viento_Patagonico_1.jpeg","2":"Posada_Viento_Patagonico_2.jpeg","3":"Posada_Viento_Patagonico_3.jpeg"}', '["desayuno","wifi"]'),
+  ('Gran Hotel Cumbres del Lago', 'Hotel de primer nivel con vistas privilegiadas y spa para relajarse.', 'Av. Costanera 730', 'Santa Cruz', 'Santa Cruz', 5, 'Gran_Hotel_Cumbres_del_Lago_1.jpeg', '{"1":"Gran_Hotel_Cumbres_del_Lago_1.jpeg","2":"Gran_Hotel_Cumbres_del_Lago_2.jpeg","3":"Gran_Hotel_Cumbres_del_Lago_3.jpeg"}', '["pileta","desayuno","wifi","vistas"]'),
+  ('Hosteria Piedra Negra', 'Habitaciones limpias y funcionales, ideales para estadías breves.', 'Calle Sarmiento 198', 'Santa Cruz', 'Santa Cruz', 2, 'Hosteria_Piedra_Negra_1.jpeg', '{"1":"Hosteria_Piedra_Negra_1.jpeg","2":"Hosteria_Piedra_Negra_2.jpeg","3":"Hosteria_Piedra_Negra_3.jpeg"}', '["wifi"]'),
+  ('Hotel Termas y Quebracho', 'Enfoque en el descanso y el bienestar con piscina y áreas de relax.', 'Av. Alsina 875', 'Santiago Del Estero', 'Santiago Del Estero', 4, 'Hotel_Termas_y_Quebracho_1.jpeg', '{"1":"Hotel_Termas_y_Quebracho_1.jpeg","2":"Hotel-Termas-y-Quebracho_2.jpeg","3":"Hotel-Termas-y-Quebracho_3.jpeg"}', '["pileta","desayuno","wifi"]'),
+  ('Posada del Sol Santiagueno', 'Ambiente cálido y tradicional con patio fresco y trato cordial.', 'Calle Independencia 410', 'Santiago Del Estero', 'Santiago Del Estero', 3, 'Posada_del_Sol_Santiagueno_1.jpeg', '{"1":"Posada_del_Sol_Santiagueno_1.jpeg","2":"Posada_del_Sol_Santiagueno_2.jpeg","3":"Posada_del_Sol_Santiagueno_3.jpeg"}', '["desayuno"]'),
+  ('Gran Hotel Dulce Amanecer', 'Hotel elegante con servicios completos, piscina y gastronomía regional.', 'Av. Moreno 1260', 'Santiago Del Estero', 'Santiago Del Estero', 5, 'Gran_Hotel_Dulce_Amanecer_1.jpeg', '{"1":"Gran_Hotel_Dulce_Amanecer_1.jpeg","2":"Gran_Hotel_Dulce_Amanecer_2.jpeg","3":"Gran_Hotel_Dulce_Amanecer_3.jpeg"}', '["pileta","desayuno","wifi"]'),
+  ('Hotel Brisas del Salado', 'Alternativa económica y cómoda para moverse con facilidad por la ciudad.', 'Calle Rivadavia 530', 'Santiago Del Estero', 'Santiago Del Estero', 2, 'Hotel_Brisas_del_Salado_1.jpeg', '{"1":"Hotel_Brisas_del_Salado_1.jpeg","2":"Hotel_Brisas_del_Salado_2.jpeg","3":"Hotel_Brisas_del_Salado_3.jpeg"}', '[]');
 
+
+INSERT INTO provincias (provincia, descripcion, imagen) VALUES
+  (
+    'Tucumán',
+    'Tucumán es el destino ideal para una escapada corta porque al ser la provincia más chica del país tenés todo a mano: podés disfrutar de una gastronomía única con las mejores empanadas y sándwiches de milanesa, pasar de la selva de San Javier a los cerros de Tafí del Valle en pocas horas, y recorrer puntos históricos clave como la Casa de la Independencia y las Ruinas de Quilmes en un mismo viaje.',
+    '["tucuman_1.jpeg","tucuman_2.jpeg","tucuman_3.jpeg"]'
+  ),
+  (
+    'Buenos Aires',
+    'Buenos Aires es el destino ideal para una escapada o viaje lleno de contrastes porque combina una oferta cultural y nocturna inagotable con rincones históricos y naturales: podés recorrer barrios icónicos con arquitecturas únicas como San Telmo, La Boca o Palermo, disfrutar de su famosa gastronomía (desde parrillas clásicas y bodegones hasta pizzerías tradicionales), asistir a obras de teatro en la calle Corrientes y escapar rápidamente a la tranquilidad del Delta del Tigre o a pueblos de campo tradicionales a pocos kilómetros de la ciudad.',
+    '["buenos_aires_1.jpeg","buenos_aires_2.jpeg","buenos_aires_3.jpeg"]'
+  ),
+  (
+    'Tierra del Fuego',
+    'Tierra del Fuego es el destino ideal para una aventura inolvidable en el "Fin del Mundo" porque combina paisajes imponentes y actividades únicas en distancias cortas: podés navegar por el Canal Beagle, recorrer los bosques y lagos del Parque Nacional Tierra del Fuego, viajar en el histórico Tren del Fin del Mundo, practicar deportes de nieve en el Cerro Castor y disfrutar de una gastronomía patagónica incomparable con centolla fresca y cordero fueguino.',
+    '["tierra_fuego_1.jpeg","tierra_fuego_2.jpeg","tierra_fuego_3.jpeg"]'
+  ),
+  (
+    'Formosa',
+    'Formosa es el destino ideal para los amantes de la naturaleza virgen y el ecoturismo porque ofrece paisajes salvajes poco explorados y una biodiversidad única: podés recorrer el Bañado La Estrella (una de las siete maravillas naturales de Argentina) para avistar yacarés, carpinchos y cientos de aves, explorar los senderos del Parque Nacional Río Pilcomayo, disfrutar de su costanera frente al río Paraguay y probar platos regionales auténticos a base de pescado de río, mandioca y chipá.',
+    '["formosa_1.jpeg","formosa_2.jpeg","formosa_3.jpeg"]'
+  );

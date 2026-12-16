@@ -47,6 +47,12 @@ CREATE TABLE IF NOT EXISTS usuarios (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS provincias (
+    provincia VARCHAR(80) NOT NULL,
+    descripcion TEXT NOT NULL,
+    imagen TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS reservas (
     id_reserva SERIAL PRIMARY KEY,
     id_usuario INTEGER NOT NULL REFERENCES usuarios (id_usuario) ON DELETE RESTRICT,

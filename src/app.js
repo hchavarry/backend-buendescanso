@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import pool from "./database.js";
 import hotelRoutes from "./routes/hotelRoutes.js";
+import provinciaRoutes from "./routes/provinciaRoutes.js";
 
 dotenv.config();
 
@@ -37,5 +38,6 @@ app.use(
 
 // conecto el endpoint base de hoteles
 app.use("/api/hoteles", hotelRoutes);
+app.use("/api/provincias", provinciaRoutes);
 
 export default app;
