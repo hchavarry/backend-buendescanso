@@ -1,8 +1,8 @@
 import pool from "../database.js";
 
 // Devuelve habitaciones disponibles según filtros.
-// Filtros soportados: destino (ciudad/provincia/nombre hotel), fecha_ingreso, fecha_salida, camas (cantidad_camas), capacidad.
-export const buscarDisponibles = async ({ destino, fecha_ingreso, fecha_salida, camas, capacidad }) => {
+// Filtros soportados: destino (ciudad/provincia/nombre hotel), fecha_ingreso, fecha_salida, camas (cantidad_camas), capacidad, servicios.
+export const buscarDisponibles = async ({ destino, fecha_ingreso, fecha_salida, camas, capacidad, servicios }) => {
     const condiciones = [];
     const valores = [];
     let i = 1;
@@ -32,6 +32,27 @@ export const buscarDisponibles = async ({ destino, fecha_ingreso, fecha_salida, 
         valores.push(Number(camas));
         i++;
     }
+
+if (servicios?.length) {
+    for (const servicio of servicios) {
+        condiciones.push(`(
+            translate(lower(COALESCE(ha.servicios, '')), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                LIKE '%' || $${i} || '%'
+            OR
+            translate(lower(COALESCE(h.servicios, '')), 'áàäâãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                LIKE '%' || $${i} || '%'
+            OR
+            translate(lower(COALESCE(ha.descripcion, '')), 'áàäãéèëêíìïîóòöôõúùüûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                LIKE '%' || $${i} || '%'
+            OR
+            translate(lower(COALESCE(h.descripcion, '')), 'áàäãéèëêíìïîóòöôõúùûñç', 'aaaaaeeeeiiiiooooouuuunc')
+                LIKE '%' || $${i} || '%'
+        )`);
+
+        valores.push(servicio);
+        i++;
+    }
+}
 
     // Disponibilidad por fechas: no debe existir una reserva activa que se solape.
     // Solapamiento: reserva.fecha_ingreso < fecha_salida_buscada AND reserva.fecha_salida > fecha_ingreso_buscada
